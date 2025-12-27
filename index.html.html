@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TpX-official-ai-hack.vercel</title>
+
+<style>
+*{
+    margin:0;padding:0;
+    box-sizing:border-box;
+    user-select:none;
+}
+
+body, html {
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+    font-family:Arial, sans-serif;
+}
+
+/* iFrame */
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* PREMIUM GLASS NEON VIP BOX */
+#predictionBox {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 280px;
+    padding: 20px 15px;
+    border-radius: 23px;
+    background: rgba(0,0,0,0.42);
+    backdrop-filter: blur(18px);
+    border: 3px solid #00faff;
+    box-shadow: 0 0 40px #00eaff, inset 0 0 35px rgba(0,255,200,.28);
+    animation: boxGlow 2s infinite alternate;
+    z-index: 999999;
+    cursor: grab;
+    text-align: center;
+    color:#fff;
+}
+@keyframes boxGlow{
+    from{ box-shadow:0 0 25px #00eaff; }
+    to{ box-shadow:0 0 50px #00ffee; }
+}
+
+/* VIP Title */
+#boxTitle {
+    font-size: 22px;
+    font-weight: 800;
+    padding: 8px 0;
+    background: linear-gradient(90deg,#00faff,#00ffa2);
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:0 0 28px #00ffea;
+}
+
+/* Login UI */
+#loginForm input {
+    width: 100%;
+    padding: 9px;
+    margin-bottom: 6px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.22);
+    border: 1px solid #00faff;
+    text-align: center;
+    color:#fff;
+    font-weight: bold;
+    outline:none;
+}
+#loginForm button {
+    width: 100%;
+    padding:10px;
+    border-radius:12px;
+    border:none;
+    font-size:15px;
+    font-weight:900;
+    background:linear-gradient(90deg,#00ffe7,#00ff56);
+    cursor:pointer;
+    color:#000;
+    box-shadow:0 0 18px #00ffe7;
+    transition:.3s;
+}
+#loginForm button:active{
+    scale:0.92;
+}
+
+/* Prediction UI */
+#predictionUI div {
+    margin: 3px 0;
+}
+#bsText {
+    font-size:27px;
+    font-weight:900;
+}
+.big { color:#00ff6e; text-shadow:0 0 15px #00ff6e; }
+.small { color:#ff3a3a; text-shadow:0 0 15px #ff6565; }
+
+#colorText {
+    font-size:20px;
+    font-weight:800;
+}
+.green { color:#00ff1e; text-shadow:0 0 18px #00ffa1; }
+.red { color:#ff1919; text-shadow:0 0 18px #ff7373; }
+
+#numberText {
+    font-size:30px;
+    font-weight:900;
+    color:#fff;
+    text-shadow:0 0 22px #00fff3;
+}
+
+.period,.timer{
+    font-size:14px;
+    color:#e3e3e3;
+    margin-top:3px;
+}
+
+/* Telegram VIP BTN */
+#telegramBtn {
+    display:block;
+    padding:11px;
+    margin-top:13px;
+    border-radius:12px;
+    background:linear-gradient(90deg,#1da1f2,#00faff);
+    border:2px solid #00e4ff;
+    text-decoration:none;
+    color:#000;
+    font-size:15px;
+    font-weight:900;
+    box-shadow:0 0 25px #00eaff;
+    transition:.3s;
+}
+#telegramBtn:hover {
+    box-shadow:0 0 35px #00eaff;
+    scale:1.09;
+}
+
+/* Toast */
+#toast {
+    position:fixed;
+    bottom:110px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 30px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:bold;
+    display:none;
+}
+#toast.success {
+    background:#00ff9f;
+    color:#000;
+}
+#toast.error {
+    background:#ff3535;
+    color:#fff;
+}
+</style>
+
+</head>
+<body>
+
+<iframe src="https://dkwin9.com/#/register?invitationCode=874111190066"></iframe>
+
+<div id="predictionBox">
+    <div id="boxTitle">TpX HASAN AI HACK</div>
+
+    <!-- Login -->
+    <div id="loginForm">
+        <input type="password" id="passwordInput" placeholder="Enter Password">
+        <button id="loginBtn">Login</button>
+    </div>
+
+    <!-- Prediction -->
+    <div id="predictionUI" style="display:none;">
+        <div id="bsText">BIG</div>
+        <div id="colorText">GREEN</div>
+        <div id="numberText">8</div>
+        <div id="period" class="period">Period: --</div>
+        <div id="timer" class="timer">00:00</div>
+
+        <a id="telegramBtn" target="_blank" href="https://t.me/TpX_hack_tools">
+            🔥 Join Telegram VIP 🚀
+        </a>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+// ** Prediction System **
+function ultraSmartPrediction(){
+    const type=Math.random()<0.58?"BIG":"SMALL";
+    let num;
+    if(type==="BIG") num=[5,6,7,8,9][Math.floor(Math.random()*5)];
+    else num=[0,1,2,3,4][Math.floor(Math.random()*5)];
+    const col=num%2===0?"GREEN":"RED";
+    return { type,num,col };
+}
+
+// ** Period Generator **
+function genPeriod(){
+    const n=new Date();
+    const o=5.5*60;
+    const u=n.getTime()+n.getTimezoneOffset()*60000;
+    const t=new Date(u+o*60000);
+    const e=(t.getHours()*3600+t.getMinutes()*60+t.getSeconds())-(5*3600+30*60);
+    const p=Math.floor(e/30)+1;
+    return `${t.getFullYear()}${String(t.getMonth()+1).padStart(2,'0')}${String(t.getDate()).padStart(2,'0')}100005${String(p).padStart(4,'0')}`;
+}
+
+// Timer
+function updateTimer(){
+    const s=new Date().getSeconds();
+    document.getElementById("timer").innerHTML=`00:${String(30-(s%30)).padStart(2,'0')}`;
+}
+
+let prd="",res=ultraSmartPrediction();
+function updatePred(){
+    const x=genPeriod();
+    if(x!==prd){ prd=x; res=ultraSmartPrediction(); }
+    document.getElementById("period").innerHTML="Period: "+x;
+    
+    const b=document.getElementById("bsText");
+    b.innerHTML=res.type;
+    b.className=(res.type==="BIG")?"big":"small";
+
+    const c=document.getElementById("colorText");
+    c.innerHTML=res.col;
+    c.className=(res.col==="GREEN")?"green":"red";
+
+    document.getElementById("numberText").innerHTML=res.num;
+    updateTimer();
+}
+
+// Toast
+function showToast(msg,type){
+    const t=document.getElementById("toast");
+    t.innerHTML=msg;
+    t.className=type;
+    t.style.display="block";
+    setTimeout(()=>t.style.display="none",1500);
+}
+
+// Login
+document.getElementById("loginBtn").addEventListener("click",()=>{
+    const v=document.getElementById("passwordInput").value;
+    if(v==="TpX HASAN"){
+        showToast("VIP Access Granted ✔","success");
+        document.getElementById("loginForm").style.display="none";
+        document.getElementById("boxTitle").style.display="none";
+        document.getElementById("predictionUI").style.display="block";
+        updatePred();
+        setInterval(updatePred,1000);
+    }else{
+        showToast("Wrong Password ❌","error");
+    }
+});
+
+// Drag System
+let drag=false,dx=0,dy=0,box=document.getElementById("predictionBox");
+function start(e){
+    drag=true;
+    dx=(e.touches?e.touches[0].clientX:e.clientX)-box.offsetLeft;
+    dy=(e.touches?e.touches[0].clientY:e.clientY)-box.offsetTop;
+}
+function move(e){
+    if(!drag) return;
+    let x=(e.touches?e.touches[0].clientX:e.clientX)-dx;
+    let y=(e.touches?e.touches[0].clientY:e.clientY)-dy;
+    box.style.left=x+"px";
+    box.style.top=y+"px";
+    box.style.bottom="auto";
+    box.style.right="auto";
+}
+function stop(){ drag=false; }
+
+box.addEventListener("mousedown",start);
+box.addEventListener("touchstart",start);
+document.addEventListener("mousemove",move);
+document.addEventListener("touchmove",move);
+document.addEventListener("mouseup",stop);
+document.addEventListener("touchend",stop);
+</script>
+
+</body>
+</html>
